@@ -1697,6 +1697,65 @@ button:focus-visible,
     top: 10px;
     left: 10px;
     right: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hud-left {
+    flex: 1 1 100%;
+  }
+
+  .hud-actions {
+    flex: 1 1 100%;
+    gap: 6px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  .hud-chip,
+  .hud-location-pill,
+  .hud-btn {
+    min-height: 36px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+    gap: 6px;
+  }
+
+  .hud-btn-icon-only {
+    padding: 7px 9px;
+  }
+
+  .hud-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 0.62rem;
+    border: 1px solid rgba(9, 14, 23, 0.9);
+  }
+
+  .hud-btn {
+    position: relative;
+  }
+
+  /* De asset-inspectieknop is een ontwikkelaarshulp, geen spelersfunctie. */
+  #btn-art-specs {
+    display: none;
+  }
+
+  /* Toasts onder de bovenbalk, over de volle breedte leesbaar. */
+  .toast-container {
+    top: 112px;
+    left: 10px;
+    right: 10px;
+    max-width: none;
+  }
+
+  .toast-item {
+    font-size: 0.83rem;
+    padding: 9px 13px;
   }
 
   .art-spec-bg {
@@ -1718,5 +1777,156 @@ button:focus-visible,
 
   .dialogue-text {
     font-size: 0.97rem;
+  }
+
+  .title-panel {
+    padding: 26px 22px;
+  }
+
+  .title-tagline {
+    font-size: 0.94rem;
+  }
+
+  .location-banner {
+    top: 112px;
+    padding: 12px 22px;
+  }
+}
+
+/* Kleine Android-telefoons in portretstand */
+@media (max-width: 400px) {
+  .hud-chip,
+  .hud-location-pill {
+    min-height: 32px;
+    padding: 6px 9px;
+    font-size: 0.76rem;
+  }
+
+  .hud-btn,
+  .hud-btn-icon-only {
+    min-height: 34px;
+    padding: 6px 8px;
+    font-size: 0.9rem;
+  }
+
+  .hud-actions {
+    gap: 4px;
+  }
+
+  .dialogue-text {
+    font-size: 0.93rem;
+  }
+}
+
+/* Telefoons in liggende stand (weinig hoogte, veel breedte) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hud-label {
+    display: none;
+  }
+
+  .hud-topbar {
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .hud-left {
+    flex: 0 1 auto;
+  }
+
+  .hud-actions {
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .hud-chip,
+  .hud-location-pill,
+  .hud-btn {
+    min-height: 32px;
+    padding: 5px 9px;
+    font-size: 0.78rem;
+    gap: 5px;
+  }
+
+  .hud-btn-icon-only {
+    padding: 5px 8px;
+  }
+
+  .hud-btn {
+    position: relative;
+  }
+
+  .hud-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 4px;
+    font-size: 0.58rem;
+    border: 1px solid rgba(9, 14, 23, 0.9);
+  }
+
+  #btn-art-specs {
+    display: none;
+  }
+
+  .location-banner {
+    display: none;
+  }
+
+  .toast-container {
+    top: 58px;
+    left: auto;
+    right: 10px;
+    max-width: 320px;
+  }
+
+  .toast-item {
+    font-size: 0.76rem;
+    padding: 7px 11px;
+  }
+
+  .dialogue-shell {
+    padding: 0 12px 10px;
+  }
+
+  .dialogue-box {
+    min-height: 0;
+    padding: 10px 16px 9px;
+  }
+
+  .dialogue-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .dialogue-header {
+    margin-bottom: 4px;
+    min-height: 24px;
+  }
+
+  .dialogue-footer {
+    margin-top: 5px;
+    font-size: 0.75rem;
+  }
+
+  .char-slot {
+    height: min(58vh, 290px);
+    bottom: 92px;
+  }
+
+  .choices-container {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .choice-btn {
+    padding: 9px 14px;
+    font-size: 0.88rem;
   }
 }

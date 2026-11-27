@@ -1394,6 +1394,15 @@
     clearTimeout(bannerTimeout);
     el.locationBannerTitle.textContent = title;
     el.locationBannerSubtitle.textContent = subtitle || "";
+
+    // Op smalle of lage schermen is er geen ruimte voor banner én toasts naast
+    // elkaar; de locatiepil in de bovenbalk blijft de locatie permanent tonen.
+    if (window.innerWidth <= 820 || window.innerHeight <= 520) {
+      el.locationBanner.classList.remove("is-visible");
+      el.locationBanner.setAttribute("aria-hidden", "true");
+      return;
+    }
+
     el.locationBanner.classList.add("is-visible");
     el.locationBanner.setAttribute("aria-hidden", "false");
 
@@ -1409,6 +1418,11 @@
     item.className = `toast-item${kindClass}`;
     item.textContent = message;
     el.toastContainer.appendChild(item);
+
+    // Nooit meer dan drie meldingen tegelijk: de oudste wijkt.
+    while (el.toastContainer.children.length > 3) {
+      el.toastContainer.firstElementChild.remove();
+    }
 
     setTimeout(() => {
       item.style.opacity = "0";
