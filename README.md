@@ -2,7 +2,15 @@
 
 Een speelbare, filmische Nederlandstalige **verhalende fantasy-RPG / Visual Novel** in pure HTML, CSS en JavaScript — zonder build-stap of externe dependencies, compleet met eigen schilderachtige 2D-illustraties, korte 720p-filmpjes, procedurele fantasy-muziek, geluidseffecten en Nederlandse Text-to-Speech.
 
-## Direct starten
+## 🎮 Meteen spelen (online)
+
+**👉 https://kareltestspecial.github.io/de-werkplaats-van-glas-en-mos/**
+
+Werkt op pc, tablet en smartphone. Geen installatie nodig. Klik één keer op het
+scherm (of op "Nieuw avontuur starten") om muziek en geluid te ontgrendelen —
+dat is een beveiligingsregel van je browser, geen fout.
+
+## Direct starten (lokaal)
 
 1. **Aanbevolen (lokale webserver, zodat video's en audio overal soepel starten):**
    ```bash
@@ -69,3 +77,31 @@ de-werkplaats-van-glas-en-mos/
 | `V` | Automatisch Nederlands voorlezen (TTS) aan/uit |
 | `H` | Interface verbergen/tonen om de kunst te bewonderen |
 | `Esc` | Actief venster, lightbox of verborgen interface sluiten |
+
+## Delen met vrienden en kennissen
+
+De eenvoudigste manier: stuur gewoon de link
+**https://kareltestspecial.github.io/de-werkplaats-van-glas-en-mos/** door via
+WhatsApp, Signal, Discord of e-mail. Er is niets te installeren.
+
+Tips die het verschil maken bij het eerste bezoek:
+
+- **Geluid:** de eerste klik op de pagina ontgrendelt muziek. Staat het nog stil?
+  Klik op **🎵** in de bovenbalk (of toets `A`).
+- **Voorleesstem:** de Nederlandse TTS gebruikt de stemmen die op het toestel
+  staan. Op Windows, macOS, Android en iOS is dat doorgaans prima; op Linux moet
+  je soms eerst een `nl-NL`-stem installeren. Zonder stem blijft het spel
+  volledig speelbaar.
+- **Op smartphone:** speel in staande of liggende houding — de layout schaalt
+  mee. Zet het toestel in liggende stand voor het mooiste beeld.
+- **Voortgang** wordt lokaal in de browser bewaard (autosave + 3 save-slots).
+  Wie later op een ander toestel verder wil, gebruikt hetzelfde toestel of
+  deelt geen save (saves verlaten de browser niet).
+
+## Licentie
+
+- **Code** (HTML, CSS, JS): [MIT](LICENSE).
+- **Illustraties, filmpjes, verhaal en personages**: alle rechten voorbehouden —
+  zie [LICENSE-ASSETS.md](LICENSE-ASSETS.md). Spelen, delen via de officiële link,
+  screenshots en reviews zijn uiteraard toegestaan; hergebruik van de kunst of
+  het verhaal in eigen projecten niet zonder toestemming.
