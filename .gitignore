@@ -1,0 +1,29 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs & temp
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.cache/
+tmp/
+*.tmp
+
+# Node (het spel heeft geen build-stap, maar houd eventuele tooling buiten git)
+node_modules/
+pnpm-lock.yaml.bak
+
+# Python
+__pycache__/
+*.pyc
+
+# Lokale saves / exports
+*.local.json

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De Werkplaats van Glas en Mos — Verhalende Fantasy RPG</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c141d'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ecc06d' stroke-width='3'/%3E%3Cpath d='M32 14 L37 29 L52 32 L37 35 L32 50 L27 35 L12 32 L27 29 Z' fill='%2388f2cb'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-root" class="game-root" data-ui-hidden="false" data-show-art-specs="false" data-particles="fireflies">
+
+    <!-- =========================================================
+         STAGE: ACHTERGROND (2D + LEVENDIGE VIDEO) + DEELTJES + PORTRETTEN
+         ========================================================= -->
+    <main id="stage" class="stage" aria-label="Speelveld">
+      <div id="bg-layer-a" class="bg-layer is-visible" aria-hidden="true"></div>
+      <div id="bg-layer-b" class="bg-layer" aria-hidden="true"></div>
+
+      <div class="stage-vignette" aria-hidden="true"></div>
+      <div id="ambient-particles" class="ambient-particles" aria-hidden="true"></div>
+
+      <div id="bg-spec-badge" class="art-spec-badge art-spec-bg" aria-live="polite"></div>
+
+      <div id="character-stage" class="character-stage" aria-live="polite">
+        <div id="slot-left" class="char-slot char-slot-left" data-active="false">
+          <div class="char-visual"></div>
+          <div class="art-spec-badge art-spec-char"></div>
+        </div>
+        <div id="slot-center" class="char-slot char-slot-center" data-active="false">
+          <div class="char-visual"></div>
+          <div class="art-spec-badge art-spec-char"></div>
+        </div>
+        <div id="slot-right" class="char-slot char-slot-right" data-active="false">
+          <div class="char-visual"></div>
+          <div class="art-spec-badge art-spec-char"></div>
+        </div>
+      </div>
+
+      <div id="location-banner" class="location-banner" aria-live="polite" aria-hidden="true">
+        <span class="location-banner-kicker">Aangekomen bij</span>
+        <strong id="location-banner-title" class="location-banner-title"></strong>
+        <span id="location-banner-subtitle" class="location-banner-subtitle"></span>
+      </div>
+
+      <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <!-- =========================================================
+         VOLLEDIG SCHERM VIDEO-CUTSCENE OVERLAY
+         ========================================================= -->
+    <div id="cutscene-overlay" class="cutscene-overlay" aria-hidden="true">
+      <video id="cutscene-video" class="cutscene-video" playsinline></video>
+      <div class="cutscene-vignette" aria-hidden="true"></div>
+      <div class="cutscene-bar">
+        <p id="cutscene-caption" class="cutscene-caption"></p>
+        <button id="btn-skip-cutscene" class="secondary-btn cutscene-skip-btn" type="button">
+          Verder ⏭
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         BOVENBALK (HUD)
+         ========================================================= -->
+    <header id="hud-topbar" class="hud-topbar" aria-label="Spelnavigatie">
+      <div class="hud-left">
+        <button id="btn-home" class="hud-chip hud-brand" type="button" title="Terug naar titelscherm">
+          <span class="hud-brand-emblem" aria-hidden="true">✦</span>
+          <span class="hud-brand-text">Glas &amp; Mos</span>
+        </button>
+        <div class="hud-location-pill" title="Huidige locatie">
+          <span class="hud-loc-dot" aria-hidden="true"></span>
+          <span id="hud-location-name">Het Stadsarchief</span>
+        </div>
+      </div>
+
+      <nav class="hud-actions" aria-label="Spelmenu">
+        <button id="btn-map" class="hud-btn" type="button" title="Wereldkaart openen (M)">
+          <span class="hud-icon" aria-hidden="true">🗺</span>
+          <span class="hud-label">Kaart</span>
+          <span id="badge-map" class="hud-badge" hidden>0</span>
+        </button>
+        <button id="btn-journal" class="hud-btn" type="button" title="Dagboek, Banden &amp; Tas openen (I)">
+          <span class="hud-icon" aria-hidden="true">📖</span>
+          <span class="hud-label">Dagboek</span>
+          <span id="badge-journal" class="hud-badge" hidden>0</span>
+        </button>
+        <button id="btn-gallery" class="hud-btn" type="button" title="Illustraties &amp; Filmpjes (G)">
+          <span class="hud-icon" aria-hidden="true">🖼</span>
+          <span class="hud-label">Galerij</span>
+        </button>
+        <button id="btn-log" class="hud-btn" type="button" title="Dialooggeschiedenis (L)">
+          <span class="hud-icon" aria-hidden="true">📜</span>
+          <span class="hud-label">Log</span>
+        </button>
+        <button id="btn-save" class="hud-btn" type="button" title="Opslaan &amp; Laden (S)">
+          <span class="hud-icon" aria-hidden="true">💾</span>
+          <span class="hud-label">Opslaan</span>
+        </button>
+        <button id="btn-music" class="hud-btn hud-btn-icon-only is-toggled" type="button" aria-pressed="true" title="Muziek &amp; sfeergeluid aan/uit (A)">
+          <span aria-hidden="true">🎵</span>
+        </button>
+        <button id="btn-tts" class="hud-btn hud-btn-icon-only" type="button" aria-pressed="false" title="Nederlandse stem (TTS) automatisch voorlezen aan/uit (V)">
+          <span aria-hidden="true">🗣</span>
+        </button>
+        <button id="btn-art-specs" class="hud-btn hud-btn-icon-only" type="button" aria-pressed="false" title="Asset-bestandsnamen tonen/verbergen">
+          <span aria-hidden="true">🎨</span>
+        </button>
+        <button id="btn-hide-ui" class="hud-btn hud-btn-icon-only" type="button" title="Interface verbergen om de kunst te bewonderen (H)">
+          <span aria-hidden="true">👁</span>
+        </button>
+      </nav>
+    </header>
+
+    <button id="btn-restore-ui" class="restore-ui-btn" type="button" hidden>
+      Interface tonen (H)
+    </button>
+
+    <!-- =========================================================
+         DIALOOG- EN KEUZEVAK ONDERAAN
+         ========================================================= -->
+    <section id="dialogue-shell" class="dialogue-shell" aria-label="Dialoogvenster">
+      <div id="choices-container" class="choices-container" role="group" aria-label="Maak een keuze" hidden></div>
+
+      <div id="dialogue-box" class="dialogue-box" role="button" tabindex="0" aria-label="Klik of druk op spatie om verder te gaan">
+        <div class="dialogue-header">
+          <div id="speaker-plate" class="speaker-plate" hidden>
+            <span id="speaker-name" class="speaker-name"></span>
+            <span id="speaker-role" class="speaker-role"></span>
+          </div>
+          <div class="dialogue-header-right">
+            <div id="expression-pill" class="expression-pill" hidden></div>
+            <button id="btn-speak-line" class="speak-line-btn" type="button" title="Lees deze zin voor (TTS)">
+              <span aria-hidden="true">🔊</span>
+            </button>
+          </div>
+        </div>
+
+        <p id="dialogue-text" class="dialogue-text"></p>
+
+        <div class="dialogue-footer">
+          <span id="dialogue-hint" class="dialogue-hint">Klik of druk op Spatie om verder te gaan</span>
+          <span id="dialogue-next-indicator" class="next-indicator" aria-hidden="true">▾</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ZIJBALKEN & MODALS
+         ========================================================= -->
+
+    <!-- Zijbalk: Dagboek, Banden, Tas & Kompas -->
+    <aside id="drawer-journal" class="side-drawer" aria-label="Dagboek en Banden" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <p class="drawer-kicker">Reisnotities van Lina Vermeer</p>
+          <h2 class="drawer-title">Dagboek &amp; Banden</h2>
+        </div>
+        <button class="icon-close-btn" type="button" data-close-overlay="drawer-journal" aria-label="Sluiten">✕</button>
+      </div>
+
+      <div class="drawer-tabs" role="tablist">
+        <button id="tab-bonds" class="drawer-tab is-active" role="tab" aria-selected="true" aria-controls="panel-bonds" type="button">
+          Banden
+        </button>
+        <button id="tab-inventory" class="drawer-tab" role="tab" aria-selected="false" aria-controls="panel-inventory" type="button">
+          Tas <span id="count-inventory" class="tab-count">0</span>
+        </button>
+        <button id="tab-lore" class="drawer-tab" role="tab" aria-selected="false" aria-controls="panel-lore" type="button">
+          Lore <span id="count-lore" class="tab-count">0</span>
+        </button>
+        <button id="tab-compass" class="drawer-tab" role="tab" aria-selected="false" aria-controls="panel-compass" type="button">
+          Kompas
+        </button>
+      </div>
+
+      <div id="panel-bonds" class="drawer-panel is-active" role="tabpanel" aria-labelledby="tab-bonds">
+        <p class="compass-intro">
+          Vier bijzondere zielen dragen elk een stuk van Aurelia's zeven jaar oude geheim. Wie je vertrouwen wint — en bij wie je hart blijft hangen — kleurt de dageraad.
+        </p>
+        <div id="bonds-list" class="card-stack"></div>
+      </div>
+
+      <div id="panel-inventory" class="drawer-panel" role="tabpanel" aria-labelledby="tab-inventory" hidden>
+        <div id="inventory-list" class="card-stack"></div>
+      </div>
+
+      <div id="panel-lore" class="drawer-panel" role="tabpanel" aria-labelledby="tab-lore" hidden>
+        <div id="lore-list" class="card-stack"></div>
+      </div>
+
+      <div id="panel-compass" class="drawer-panel" role="tabpanel" aria-labelledby="tab-compass" hidden>
+        <p class="compass-intro">
+          In Aurelia weegt niet wat je bezit, maar hoe je kiest wanneer het donker wordt. Jouw kompas onthoudt elke nuance.
+        </p>
+        <div id="compass-stats" class="compass-stats"></div>
+      </div>
+    </aside>
+
+    <!-- Modal: Locatiekaart -->
+    <div id="modal-map" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-map-title" aria-hidden="true">
+      <div class="modal-card modal-map-card">
+        <div class="modal-header">
+          <div>
+            <p class="drawer-kicker">Verkenning · Het Dal van Aurelia</p>
+            <h2 id="modal-map-title" class="drawer-title">Reiskaart van de Nacht</h2>
+          </div>
+          <button class="icon-close-btn" type="button" data-close-overlay="modal-map" aria-label="Kaart sluiten">✕</button>
+        </div>
+        <p class="modal-subtitle">
+          De Stille Rijp kruipt langzaam naar het dal. Kies waar je naartoe reist — elke ontmoeting opent nieuwe lagen van het mysterie.
+        </p>
+        <div id="map-grid" class="map-grid"></div>
+      </div>
+    </div>
+
+    <!-- Modal: Illustratie- & Filmpjesgalerij -->
+    <div id="modal-gallery" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-gallery-title" aria-hidden="true">
+      <div class="modal-card modal-gallery-card">
+        <div class="modal-header">
+          <div>
+            <p class="drawer-kicker">Kunst, Portretten &amp; Korte Filmpjes</p>
+            <h2 id="modal-gallery-title" class="drawer-title">Galerij van Aurelia</h2>
+          </div>
+          <button class="icon-close-btn" type="button" data-close-overlay="modal-gallery" aria-label="Galerij sluiten">✕</button>
+        </div>
+        <p class="modal-subtitle">
+          Klik op een kunstwerk of kort filmpje om het op volledig scherm te bewonderen.
+        </p>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </div>
+
+    <!-- Lightbox voor galerij (afbeelding of filmpje) -->
+    <div id="gallery-lightbox" class="lightbox-backdrop" aria-hidden="true">
+      <button id="btn-close-lightbox" class="lightbox-close" type="button" aria-label="Sluiten">✕</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" hidden>
+        <video id="lightbox-video" controls loop playsinline hidden></video>
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+
+    <!-- Modal: Save / Load -->
+    <div id="modal-save" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-save-title" aria-hidden="true">
+      <div class="modal-card modal-save-card">
+        <div class="modal-header">
+          <div>
+            <p class="drawer-kicker">Voortgang · Lokale opslag</p>
+            <h2 id="modal-save-title" class="drawer-title">Opslaan &amp; Laden</h2>
+          </div>
+          <button class="icon-close-btn" type="button" data-close-overlay="modal-save" aria-label="Venster sluiten">✕</button>
+        </div>
+        <p class="modal-subtitle">
+          Je voortgang wordt opgeslagen in je browser (<code>localStorage</code>). Er is een automatische save en drie handmatige slots.
+        </p>
+        <div id="save-slots-list" class="save-slots-list"></div>
+      </div>
+    </div>
+
+    <!-- Modal: Dialooggeschiedenis -->
+    <div id="modal-log" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-log-title" aria-hidden="true">
+      <div class="modal-card modal-log-card">
+        <div class="modal-header">
+          <div>
+            <p class="drawer-kicker">Teruglezen</p>
+            <h2 id="modal-log-title" class="drawer-title">Dialooggeschiedenis</h2>
+          </div>
+          <button class="icon-close-btn" type="button" data-close-overlay="modal-log" aria-label="Venster sluiten">✕</button>
+        </div>
+        <div id="log-entries" class="log-entries"></div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TITELSCHERM (STARTMENU)
+         ========================================================= -->
+    <div id="title-screen" class="title-screen is-visible" role="dialog" aria-modal="true" aria-labelledby="title-main">
+      <div id="title-backdrop-img" class="title-backdrop-img" aria-hidden="true"></div>
+      <div class="title-backdrop-scrim" aria-hidden="true"></div>
+      <div class="title-panel">
+        <p class="title-kicker">Hoofdstuk I · De Verzegelde Bron &amp; Het Zevende Licht</p>
+        <h1 id="title-main" class="title-heading">De Werkplaats van Glas en Mos</h1>
+        <p class="title-tagline">
+          Achter een verborgen kier in een regenachtig stadsarchief vindt Lina een brief die haar naam al kent —
+          en stapt ze een betoverend dal binnen waar verborgen aantrekkingskracht, een langzaam bevriezende nacht
+          en een zeven jaar oud geheim haar voor een onvergetelijke keuze stellen.
+        </p>
+
+        <div class="title-actions">
+          <button id="btn-title-continue" class="primary-btn" type="button" hidden>
+            Verder spelen (Autosave)
+          </button>
+          <button id="btn-title-new" class="primary-btn" type="button">
+            Nieuw avontuur starten
+          </button>
+          <button id="btn-title-load" class="secondary-btn" type="button">
+            Opgeslagen spel laden
+          </button>
+        </div>
+
+        <div class="title-footer-meta">
+          <span>6 Locaties &amp; Levende Filmpjes</span>
+          <span>·</span>
+          <span>Muziek, SFX &amp; Nederlandse TTS</span>
+          <span>·</span>
+          <span>4 Rijke Eindes</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/artPlaceholders.js"></script>
+  <script src="js/audioEngine.js"></script>
+  <script src="js/storyData.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
