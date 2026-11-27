@@ -98,6 +98,13 @@ Tips die het verschil maken bij het eerste bezoek:
   Wie later op een ander toestel verder wil, gebruikt hetzelfde toestel of
   deelt geen save (saves verlaten de browser niet).
 
+### QR-code
+
+Om ter plaatse te delen (kaartje, affiche, telefoonscherm) staat er een
+QR-code naar het spel in
+[`assets/share/qr-code.png`](assets/share/qr-code.png). Scan met de camera en
+het spel opent in de browser — geen app nodig.
+
 ## Licentie
 
 - **Code** (HTML, CSS, JS): [MIT](LICENSE).
