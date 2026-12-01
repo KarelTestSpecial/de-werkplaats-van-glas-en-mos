@@ -7,14 +7,16 @@
  * - Procedurele fantasy-soundtrack per locatie (Web Audio API: harp/luit,
  *   warme pads, kristalbelletjes, regen/haardvuur/bries-ambience)
  * - Zachte, tastbare geluidseffecten voor keuzes, voorwerpen, lore, banden & reizen
- * - Nederlandse Text-to-Speech (Web Speech API) met eigen stemprofiel per personage
- *   en automatische muziek-ducking tijdens het voorlezen.
+ * - Nederlandse Text-to-Speech met een eigen, vooraf gerenderde stem per personage
+ *   (MP3's in assets/audio/voices/, gemaakt met Gemini TTS). De Web Speech API
+ *   dient enkel als fallback wanneer een bestand ontbreekt. Automatische
+ *   muziek-ducking tijdens het voorlezen.
  */
 
 window.AUDIO_ENGINE = (() => {
   "use strict";
 
-  const PREFS_KEY = "glas_en_mos_audio_prefs_v1";
+  const PREFS_KEY = "glas_en_mos_audio_prefs_v2";
 
   let ctx = null;
   let masterGain = null;
@@ -30,6 +32,7 @@ window.AUDIO_ENGINE = (() => {
   let activePadNodes = [];
   let activeNoiseNode = null;
   let isDucking = false;
+  let voiceAudio = null;
 
   const prefs = loadPrefs();
 
@@ -39,10 +42,10 @@ window.AUDIO_ENGINE = (() => {
       return {
         music: saved.music !== undefined ? Boolean(saved.music) : true,
         sfx: saved.sfx !== undefined ? Boolean(saved.sfx) : true,
-        tts: saved.tts !== undefined ? Boolean(saved.tts) : false
+        tts: saved.tts !== undefined ? Boolean(saved.tts) : true
       };
     } catch {
-      return { music: true, sfx: true, tts: false };
+      return { music: true, sfx: true, tts: true };
     }
   }
 
@@ -478,6 +481,14 @@ window.AUDIO_ENGINE = (() => {
   }
 
   function stopSpeech() {
+    if (voiceAudio) {
+      voiceAudio.onended = null;
+      voiceAudio.onerror = null;
+      voiceAudio.onplaying = null;
+      voiceAudio.pause();
+      voiceAudio.currentTime = 0;
+      voiceAudio = null;
+    }
     if ("speechSynthesis" in window) {
       try {
         window.speechSynthesis.cancel();
@@ -489,7 +500,61 @@ window.AUDIO_ENGINE = (() => {
     updateGains();
   }
 
+  /* FNV-1a 32-bit over genormaliseerde tekst — identiek aan
+     tools/render_voices.py, zodat de engine het juiste bestand vindt. */
+  function voiceHash(text) {
+    let h = 0x811c9dc5;
+    const s = String(text || "").trim().replace(/\s+/g, " ");
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, "0");
+  }
+
+  function voiceFileFor(text, speakerId) {
+    return `assets/audio/voices/${speakerId || "narrator"}_${voiceHash(text)}.mp3`;
+  }
+
   function speakLine(text, speakerId = null, force = false) {
+    if (!text) return false;
+    if (!force && !prefs.tts) return false;
+    stopSpeech();
+
+    let fellBack = false;
+    const fallback = () => {
+      if (fellBack) return;
+      fellBack = true;
+      if (voiceAudio) {
+        voiceAudio.onended = null;
+        voiceAudio.onerror = null;
+        voiceAudio.onplaying = null;
+        voiceAudio.pause();
+        voiceAudio = null;
+      }
+      speakWithBrowser(text, speakerId, true);
+    };
+
+    const audio = new Audio(voiceFileFor(text, speakerId));
+    audio.preload = "auto";
+    audio.onplaying = () => { isDucking = true; updateGains(); };
+    audio.onended = () => {
+      isDucking = false;
+      voiceAudio = null;
+      updateGains();
+    };
+    audio.onerror = fallback;
+    voiceAudio = audio;
+    try {
+      const p = audio.play();
+      if (p && typeof p.catch === "function") p.catch(fallback);
+    } catch {
+      fallback();
+    }
+    return true;
+  }
+
+  function speakWithBrowser(text, speakerId = null, force = false) {
     if (!("speechSynthesis" in window)) return false;
     if (!force && !prefs.tts) return false;
     if (!text) return false;
