@@ -629,11 +629,18 @@ window.AUDIO_ENGINE = (() => {
     return { ...prefs };
   }
 
+  /* Voorlezen van één losse tekst (keuze-opties), zonder de hoofdvoorlees-
+     status te veranderen. Geeft true als er audio gestart is. */
+  function speakOnce(text, speakerId = null) {
+    return speakLine(text, speakerId, true);
+  }
+
   return {
     unlockAudio,
     setMood,
     playSfx,
     speakLine,
+    speakOnce,
     stopSpeech,
     toggleMusic,
     toggleSfx,

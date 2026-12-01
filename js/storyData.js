@@ -407,7 +407,7 @@ window.STORY_DATA = {
       title: "Sylva's Stille Offer",
       category: "Onthulling",
       icon: "✨",
-      text: "Het Glazen Register onthulde de waarheid: Sylva sloot de Bron niet uit kilte. Ze ving de helft van de ontwrichte kristalkracht in haar eigen eed op, zodat Mireille en Isolde hun gevoelens niet zouden verliezen — tegen de prijs van zeven eenzame winters."
+      text: "Het Glazen Register onthulde de waarheid: Sylva sloot de Bron niet uit kilte. Ze ving de helft van de ontwrichte kristalkracht in haar eigen betovering op, zodat Mireille en Isolde hun gevoelens niet zouden verliezen — tegen de prijs van zeven eenzame winters."
     },
     sapphire_memory: {
       id: "sapphire_memory",
@@ -584,7 +584,7 @@ window.STORY_DATA = {
             { id: "lina", expression: "thoughtful", position: "left" },
             { id: "sylva", expression: "solemn", position: "right" }
           ],
-          text: "Maar mijn oude eed bindt mij aan dit woud. Ik kan de Bron niet openen zonder de mensen beneden in het dorp — en twee vrouwen die ik ooit het meest vertrouwde, spreken mijn naam alleen nog achter gesloten deuren uit."
+          text: "Maar mijn oude betovering bindt mij aan dit woud. Ik kan de Bron niet openen zonder de mensen beneden in het dorp — en twee vrouwen die ik ooit het meest vertrouwde, spreken mijn naam alleen nog achter gesloten deuren uit."
         }
       ],
       choices: [
@@ -704,7 +704,7 @@ window.STORY_DATA = {
             { id: "lina", expression: "determined", position: "left" },
             { id: "sylva", expression: "solemn", position: "right" }
           ],
-          text: "Je hebt de helft van de ontwrichte Bron in je eigen eed gevangen, zodat Mireille en Isolde hun gevoelens niet zouden verliezen. En al die tijd liet je hen denken dat jij kil geworden was."
+          text: "Je hebt de helft van de ontwrichte Bron in je eigen betovering gevangen, zodat Mireille en Isolde hun gevoelens niet zouden verliezen. En al die tijd liet je hen denken dat jij kil geworden was."
         },
         {
           speaker: "lina",
@@ -1516,7 +1516,7 @@ window.STORY_DATA = {
             { id: "lina", expression: "thoughtful", position: "left" },
             { id: "sylva", expression: "solemn", position: "right" }
           ],
-          text: "Als de Bron morgen weer vrij stroomt, verbreekt mijn eed met het woud. Dan ben ik niet langer een mythe tussen de bomen, maar gewoon een vrouw die opnieuw moet leren leven. Zeg me eerlijk, Lina... zou je me dan nog steeds willen kennen?"
+          text: "Als de Bron morgen weer vrij stroomt, verbreekt mijn betovering met het woud. Dan ben ik niet langer een mythe tussen de bomen, maar gewoon een vrouw die opnieuw moet leren leven. Zeg me eerlijk, Lina... zou je me dan nog steeds willen kennen?"
         }
       ],
       choices: [
@@ -1825,7 +1825,7 @@ window.STORY_DATA = {
             { id: "lina", expression: "thoughtful", position: "left" },
             { id: "sylva", expression: "solemn", position: "right" }
           ],
-          text: "Echo uit het kristal: \"Ik vang de halve storm in mijn eed op! Sluit de Bron, voor jullie vergeten hoe het voelt om lief te hebben — laat hen maar denken dat ik kil ben, als jullie hart maar blijft kloppen!\""
+          text: "Echo uit het kristal: \"Ik vang de halve storm in mijn betovering op! Sluit de Bron, voor jullie vergeten hoe het voelt om lief te hebben — laat hen maar denken dat ik kil ben, als jullie hart maar blijft kloppen!\""
         },
         {
           speaker: null,
@@ -1982,7 +1982,7 @@ window.STORY_DATA = {
             { id: "isolde", expression: "softened", position: "left" },
             { id: "sylva", expression: "solemn", position: "right" }
           ],
-          text: "Sylva... Lina vertelde wat Het Glazen Register al die tijd bewaarde. Zeven winters lang droeg jij de halve storm alleen in je eigen eed, zodat wij niet zouden verstenen. Waarom liet je ons geloven dat je ons niet meer nodig had?"
+          text: "Sylva... Lina vertelde wat Het Glazen Register al die tijd bewaarde. Zeven winters lang droeg jij de halve storm alleen in je eigen betovering, zodat wij niet zouden verstenen. Waarom liet je ons geloven dat je ons niet meer nodig had?"
         },
         {
           speaker: "sylva",
@@ -2099,7 +2099,7 @@ window.STORY_DATA = {
           nextScene: "ending_seventh_light"
         },
         {
-          label: "De Ontketende Wachter — Verbreek Sylva's zevenjarige eed en stap samen het zilveren licht binnen",
+          label: "De Ontketende Wachter — Verbreek Sylva's zevenjarige betovering en stap samen het zilveren licht binnen",
           tag: "Einde · Sylva's Pad",
           setFlag: ["finale_complete", "ending_sylva"],
           nextScene: "ending_sylva"
@@ -2148,7 +2148,7 @@ window.STORY_DATA = {
             { id: "sylva", expression: "warm", position: "center" },
             { id: "isolde", expression: "softened", position: "right" }
           ],
-          text: "De vorst wijkt... en de eed van zeven winters valt geluidloos van mijn schouders. Ik voel de wind op mijn huid — echt, warm en vrij. En jullie staan weer naast mij."
+          text: "De vorst wijkt... en de betovering van zeven winters valt geluidloos van mijn schouders. Ik voel de wind op mijn huid — echt, warm en vrij. En jullie staan weer naast mij."
         },
         {
           speaker: "mireille",
@@ -2228,7 +2228,7 @@ window.STORY_DATA = {
         {
           speaker: null,
           cast: [{ id: "lina", expression: "neutral", position: "center" }],
-          text: "✦ EINDE — 'De Ontketende Wachter'. De eed is gebroken, het dal warmt op onder het zilveren morgenlicht, en aan Lina's zijde begint Sylva aan haar allereerste vrije reis richting Hoofdstuk II."
+          text: "✦ EINDE — 'De Ontketende Wachter'. De betovering is gebroken, het dal warmt op onder het zilveren morgenlicht, en aan Lina's zijde begint Sylva aan haar allereerste vrije reis richting Hoofdstuk II."
         }
       ],
       choices: [
@@ -2353,7 +2353,7 @@ window.STORY_DATA = {
           speaker: null,
           condition: (s) => Boolean(s.flags.ending_sylva),
           cast: [{ id: "lina", expression: "neutral", position: "center" }],
-          text: "Zilveren morgendauw vonkt op de stenen leuning van De Sterrenbrug. Sylva's oude eed is voorbij — en de wijde horizon ligt open."
+          text: "Zilveren morgendauw vonkt op de stenen leuning van De Sterrenbrug. Sylva's oude betovering is voorbij — en de wijde horizon ligt open."
         },
         {
           speaker: null,

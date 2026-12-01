@@ -692,8 +692,24 @@
       mainSpan.className = "choice-main";
       mainSpan.textContent = choice.label;
 
+      // Afspeelknop: leest enkel deze optie voor, zonder iets te kiezen.
+      const playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.className = "choice-play";
+      playBtn.title = "Lees deze optie voor";
+      playBtn.setAttribute("aria-label", `Lees optie ${index + 1} voor`);
+      playBtn.textContent = "🔊";
+      playBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (AUDIO && AUDIO.speakOnce) {
+          AUDIO.unlockAudio();
+          AUDIO.speakOnce(choice.label, "narrator");
+        }
+      });
+
       btn.appendChild(keySpan);
       btn.appendChild(mainSpan);
+      btn.appendChild(playBtn);
 
       if (choice.tag) {
         const tagSpan = document.createElement("span");
