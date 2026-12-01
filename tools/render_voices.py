@@ -81,14 +81,32 @@ def load_steps():
     return json.loads(data)
 
 
+def load_choices():
+    """Keuze-labels zijn ook voorleesbaar (afspeelknop) → narrator-stem."""
+    script = (
+        'global.window={};require("./js/storyData.js");'
+        'const d=window.STORY_DATA,out=[];'
+        'for(const [sid,s] of Object.entries(d.scenes))'
+        'for(const c of (s.choices||[])){if(typeof c.label!=="string")continue;'
+        'out.push({scene:sid,speaker:"narrator",text:c.label});}'
+        'process.stdout.write(JSON.stringify(out));'
+    )
+    data = subprocess.check_output(["node", "-e", script], cwd=ROOT, text=True)
+    return json.loads(data)
+
+
 def build_manifest(steps, provider):
     """Schrijft ALLE regels als JSONL; overslaan gebeurt in tts-render batch."""
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     rows, existing = [], 0
-    for step in steps:
+    seen = set()
+    for step in steps + load_choices():
         speaker, text = step["speaker"], step["text"]
-        voice, direction = VOICES.get(speaker, VOICES["narrator"])
         name = f"{speaker}_{voice_hash(text)}"
+        if name in seen:          # dubbel label → één opname
+            continue
+        seen.add(name)
+        voice, direction = VOICES.get(speaker, VOICES["narrator"])
         out = OUT_DIR / f"{name}.mp3"
         if out.exists() and out.stat().st_size > 1000:
             existing += 1
@@ -125,8 +143,8 @@ def main():
     if args.limit:
         pending = min(pending, args.limit)
     chars = sum(len(r["text"]) for r in rows)
-    print(f"{len(steps)} regels in het script · {existing} al gerenderd · "
-          f"{pending} te maken ({chars} tekens totaal)", flush=True)
+    print(f"{len(rows)} opnames in manifest ({len(steps)} dialoog + {len(rows) - len(steps)} keuzes) · "
+          f"{existing} al gerenderd · {pending} te maken ({chars} tekens totaal)", flush=True)
     print(f"manifest: {MANIFEST.relative_to(ROOT)}", flush=True)
     if args.export_only:
         return 0
